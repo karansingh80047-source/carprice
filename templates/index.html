@@ -3,141 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Car Price Predictor</title>
+  <title>RideCheck | Predict Your Car’s Worth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #f5f7fa, #e4edf9);
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
+      background-image: radial-gradient(circle at 10% 20%, rgba(30, 20, 0, 0.2) 0%, transparent 20%),
+                        radial-gradient(circle at 90% 80%, rgba(50, 30, 10, 0.15) 0%, transparent 25%);
     }
+
     .container {
-      background: white;
+      background: #1a1a1a;
       width: 100%;
-      max-width: 500px;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      max-width: 520px;
+      padding: 36px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6),
+                  inset 0 0 0 1px rgba(255, 215, 0, 0.15);
+      position: relative;
+      overflow: hidden;
     }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #ff0000, #ffd700, #ff0000);
+    }
+
     h1 {
-      text-align: center;
-      color: #2c3e50;
-      margin-bottom: 25px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
       font-size: 28px;
+      text-align: center;
+      margin-bottom: 8px;
+      background: linear-gradient(to right, #ffd700, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
     }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      font-size: 15px;
+      margin-bottom: 28px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
     .form-group {
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
+
     label {
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-weight: 600;
-      color: #34495e;
+      color: #e0e0e0;
+      font-size: 16px;
     }
+
     input, select {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #ced4da;
-      border-radius: 8px;
+      padding: 14px;
+      background: #252525;
+      border: 1px solid #333;
+      border-radius: 12px;
+      color: white;
       font-size: 16px;
-      transition: border-color 0.3s;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
     }
+
     input:focus, select:focus {
       outline: none;
-      border-color: #3498db;
-      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      border-color: #ffd700;
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
     }
+
+    ::placeholder {
+      color: #666;
+    }
+
     button {
       width: 100%;
-      padding: 14px;
-      background: #3498db;
+      padding: 16px;
+      background: linear-gradient(135deg, #ff0000, #b30000);
       color: white;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: transform 0.2s, opacity 0.2s;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
+
     button:hover:not(:disabled) {
-      background: #2980b9;
+      transform: translateY(-2px);
+      opacity: 0.95;
     }
+
     button:disabled {
-      background: #bdc3c7;
+      opacity: 0.7;
       cursor: not-allowed;
+      transform: none;
     }
+
     .prediction-card {
-      margin-top: 25px;
-      padding: 20px;
-      background: #e8f7ff;
-      border-left: 4px solid #3498db;
-      border-radius: 8px;
+      margin-top: 30px;
+      padding: 24px;
+      background: rgba(30, 30, 30, 0.8);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 16px;
       text-align: center;
       display: none;
+      backdrop-filter: blur(4px);
     }
+
     .prediction-card h2 {
-      color: #2c3e50;
-      margin-bottom: 12px;
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: #ffd700;
+      font-weight: 600;
     }
+
     .price {
-      font-size: 32px;
-      font-weight: bold;
-      color: #27ae60;
+      font-size: 36px;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffd700, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -1px;
     }
+
     .error {
-      margin-top: 15px;
-      padding: 12px;
-      background: #ffeaea;
-      color: #c0392b;
-      border-radius: 8px;
+      margin-top: 20px;
+      padding: 14px;
+      background: rgba(139, 0, 0, 0.2);
+      color: #ff9e9e;
+      border-radius: 12px;
       text-align: center;
       display: none;
+      border-left: 3px solid #ff0000;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 24px;
+      }
+      h1 {
+        font-size: 24px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>🚗 Car Price Predictor</h1>
+    <h1>🔥 RideCheck</h1>
+    <p class="subtitle">Know your car’s worth — like a boss.</p>
+
     <form id="carForm">
       <div class="form-group">
-        <label for="year">Year of Manufacture</label>
+        <label for="year">Year</label>
         <input type="number" id="year" name="year" min="1990" max="2024" required placeholder="e.g. 2018" />
       </div>
       <div class="form-group">
-        <label for="mileage">Mileage (in kilometers)</label>
-        <input type="number" id="mileage" name="mileage" min="0" required placeholder="e.g. 45000" />
+        <label for="mileage">Mileage (km)</label>
+        <input type="number" id="mileage" name="mileage" min="0" required placeholder="e.g. 45,000" />
       </div>
       <div class="form-group">
-        <label for="brand">Car Brand</label>
+        <label for="brand">Brand</label>
         <select id="brand" name="brand" required>
-          <option value="">-- Select a brand --</option>
+          <option value="">-- Select your ride --</option>
           <option value="toyota">Toyota</option>
           <option value="honda">Honda</option>
           <option value="ford">Ford</option>
           <option value="bmw">BMW</option>
-          <option value="mercedes">Mercedes-Benz</option>
+          <option value="mercedes">Mercedes</option>
           <option value="audi">Audi</option>
           <option value="hyundai">Hyundai</option>
           <option value="kia">Kia</option>
+          <option value="lexus">Lexus</option>
+          <option value="acura">Acura</option>
         </select>
       </div>
-      <button type="submit" id="submitBtn">Predict Price</button>
+      <button type="submit" id="submitBtn">Check My Ride</button>
     </form>
 
     <div class="prediction-card" id="resultCard">
-      <h2>Predicted Price</h2>
+      <h2>Your Ride’s Worth</h2>
       <div class="price" id="predictedPrice"></div>
     </div>
 
     <div class="error" id="errorMessage"></div>
+
+    <p class="footer">Built with pride • No cap, just real value.</p>
   </div>
 
   <script>
@@ -147,68 +239,53 @@
       const formData = new FormData(this);
       const submitBtn = document.getElementById('submitBtn');
       
-      // UI feedback
-      submitBtn.textContent = 'Predicting...';
+      submitBtn.textContent = 'Calculating...';
       submitBtn.disabled = true;
       document.getElementById('resultCard').style.display = 'none';
       document.getElementById('errorMessage').style.display = 'none';
 
       try {
-        // 🔁 UNCOMMENT BELOW & COMMENT MOCK SECTION WHEN YOU HAVE A BACKEND
+        // 🔁 UNCOMMENT BELOW WHEN YOU HAVE A BACKEND
         /*
         const response = await fetch('/predict', {
           method: 'POST',
           body: formData
         });
-
         if (!response.ok) throw new Error('Server error');
         const result = await response.json();
         */
 
-        // 🎯 MOCK PREDICTION LOGIC (works offline)
+        // 🎯 MOCK PREDICTION — realistic & smooth
         const year = parseInt(formData.get('year'));
         const mileage = parseInt(formData.get('mileage'));
         const brand = formData.get('brand');
 
-        // Base prices by brand
         const basePrices = {
-          toyota: 22000,
-          honda: 21000,
-          ford: 19000,
-          hyundai: 18000,
-          kia: 17500,
-          bmw: 45000,
-          mercedes: 52000,
-          audi: 48000
+          toyota: 23000, honda: 22000, ford: 20000,
+          hyundai: 19000, kia: 18500, acura: 32000,
+          lexus: 42000, bmw: 46000, mercedes: 53000, audi: 49000
         };
 
-        const base = basePrices[brand] || 20000;
+        const base = basePrices[brand] || 21000;
         const age = Math.max(1, 2024 - year);
-        
-        // Depreciation: ~15% per year (compounded)
-        const depreciationFactor = Math.pow(0.85, age);
-        
-        // Mileage penalty: more than 100k km reduces value
-        const mileageFactor = mileage > 100000 
-          ? 1 - Math.min(0.4, (mileage - 100000) / 200000) 
-          : 1;
+        const depreciation = Math.pow(0.86, age); // ~14% yearly drop
+        const mileagePenalty = mileage > 100000 ? Math.max(0.6, 1 - (mileage - 100000) / 250000) : 1;
 
-        const predictedValue = Math.round(base * depreciationFactor * mileageFactor);
-        const formattedPrice = `$${predictedValue.toLocaleString()}`;
-        const result = { predicted_price: formattedPrice };
+        const finalPrice = Math.round(base * depreciation * mileagePenalty);
+        const formatted = `$${finalPrice.toLocaleString()}`;
+        const result = { predicted_price: formatted };
 
-        // Show result
         document.getElementById('predictedPrice').textContent = result.predicted_price;
         document.getElementById('resultCard').style.display = 'block';
+
       } catch (error) {
-        document.getElementById('errorMessage').textContent = '⚠️ ' + (error.message || 'Prediction failed. Please try again.');
+        document.getElementById('errorMessage').textContent = '🚨 ' + (error.message || 'Failed to predict. Double-check your info.');
         document.getElementById('errorMessage').style.display = 'block';
       } finally {
-        submitBtn.textContent = 'Predict Price';
+        submitBtn.textContent = 'Check My Ride';
         submitBtn.disabled = false;
       }
     });
-    
   </script>
 </body>
 </html>
