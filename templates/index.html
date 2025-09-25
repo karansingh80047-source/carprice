@@ -5,110 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Car Price Predictor</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f5f7fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #e4edf9);
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
+      align-items: center;
+      padding: 20px;
     }
     .container {
-      max-width: 500px;
-      width: 100%;
       background: white;
+      width: 100%;
+      max-width: 500px;
       padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
-    h2 {
+    h1 {
       text-align: center;
-      margin-bottom: 25px;
       color: #2c3e50;
+      margin-bottom: 25px;
+      font-size: 28px;
     }
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     label {
       display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
+      margin-bottom: 8px;
+      font-weight: 600;
       color: #34495e;
     }
     input, select {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
+      padding: 12px;
+      border: 1px solid #ced4da;
+      border-radius: 8px;
       font-size: 16px;
-      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
     }
     button {
       width: 100%;
-      padding: 12px;
+      padding: 14px;
       background: #3498db;
       color: white;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 18px;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.3s;
     }
-    button:hover {
+    button:hover:not(:disabled) {
       background: #2980b9;
+    }
+    button:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
     }
     .prediction-card {
       margin-top: 25px;
       padding: 20px;
-      background: #e8f4fc;
+      background: #e8f7ff;
+      border-left: 4px solid #3498db;
       border-radius: 8px;
       text-align: center;
       display: none;
     }
-    .prediction-card h3 {
-      margin: 0 0 10px;
+    .prediction-card h2 {
       color: #2c3e50;
+      margin-bottom: 12px;
     }
     .price {
-      font-size: 28px;
+      font-size: 32px;
       font-weight: bold;
       color: #27ae60;
     }
     .error {
-      color: #e74c3c;
-      text-align: center;
       margin-top: 15px;
+      padding: 12px;
+      background: #ffeaea;
+      color: #c0392b;
+      border-radius: 8px;
+      text-align: center;
       display: none;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2>Car Price Predictor</h2>
+    <h1>🚗 Car Price Predictor</h1>
     <form id="carForm">
       <div class="form-group">
-        <label for="year">Year</label>
-        <input type="number" id="year" name="year" min="1990" max="2024" required />
+        <label for="year">Year of Manufacture</label>
+        <input type="number" id="year" name="year" min="1990" max="2024" required placeholder="e.g. 2018" />
       </div>
       <div class="form-group">
-        <label for="mileage">Mileage (km)</label>
-        <input type="number" id="mileage" name="mileage" min="0" required />
+        <label for="mileage">Mileage (in kilometers)</label>
+        <input type="number" id="mileage" name="mileage" min="0" required placeholder="e.g. 45000" />
       </div>
       <div class="form-group">
-        <label for="brand">Brand</label>
+        <label for="brand">Car Brand</label>
         <select id="brand" name="brand" required>
-          <option value="">-- Select --</option>
+          <option value="">-- Select a brand --</option>
           <option value="toyota">Toyota</option>
           <option value="honda">Honda</option>
+          <option value="ford">Ford</option>
           <option value="bmw">BMW</option>
-          <option value="mercedes">Mercedes</option>
+          <option value="mercedes">Mercedes-Benz</option>
           <option value="audi">Audi</option>
+          <option value="hyundai">Hyundai</option>
+          <option value="kia">Kia</option>
         </select>
       </div>
-      <button type="submit">Predict Price</button>
+      <button type="submit" id="submitBtn">Predict Price</button>
     </form>
 
     <div class="prediction-card" id="resultCard">
-      <h3>Predicted Price</h3>
+      <h2>Predicted Price</h2>
       <div class="price" id="predictedPrice"></div>
     </div>
 
@@ -120,49 +145,67 @@
       e.preventDefault();
 
       const formData = new FormData(this);
+      const submitBtn = document.getElementById('submitBtn');
       
-      // Optional: Show loading state
-      document.querySelector('button').textContent = 'Predicting...';
-      document.querySelector('button').disabled = true;
+      // UI feedback
+      submitBtn.textContent = 'Predicting...';
+      submitBtn.disabled = true;
+      document.getElementById('resultCard').style.display = 'none';
+      document.getElementById('errorMessage').style.display = 'none';
 
       try {
-        // ⚠️ Replace this block with real fetch('/predict') when backend is ready
+        // 🔁 UNCOMMENT BELOW & COMMENT MOCK SECTION WHEN YOU HAVE A BACKEND
         /*
         const response = await fetch('/predict', {
           method: 'POST',
           body: formData
         });
+
+        if (!response.ok) throw new Error('Server error');
         const result = await response.json();
         */
 
-        // 🎯 MOCK PREDICTION (for demo without backend)
-        const year = formData.get('year');
-        const mileage = formData.get('mileage');
+        // 🎯 MOCK PREDICTION LOGIC (works offline)
+        const year = parseInt(formData.get('year'));
+        const mileage = parseInt(formData.get('mileage'));
         const brand = formData.get('brand');
 
-        // Simple fake pricing logic
-        let basePrice = 20000;
-        if (brand === 'bmw' || brand === 'mercedes' || brand === 'audi') basePrice = 40000;
-        if (brand === 'toyota' || brand === 'honda') basePrice = 22000;
+        // Base prices by brand
+        const basePrices = {
+          toyota: 22000,
+          honda: 21000,
+          ford: 19000,
+          hyundai: 18000,
+          kia: 17500,
+          bmw: 45000,
+          mercedes: 52000,
+          audi: 48000
+        };
 
-        const age = 2024 - year;
-        const depreciation = Math.max(0.2, 1 - (age * 0.1));
-        const mileageFactor = Math.max(0.5, 1 - (mileage / 200000));
+        const base = basePrices[brand] || 20000;
+        const age = Math.max(1, 2024 - year);
         
-        const predicted = Math.round(basePrice * depreciation * mileageFactor);
-        const result = { predicted_price: `$${predicted.toLocaleString()}` };
+        // Depreciation: ~15% per year (compounded)
+        const depreciationFactor = Math.pow(0.85, age);
+        
+        // Mileage penalty: more than 100k km reduces value
+        const mileageFactor = mileage > 100000 
+          ? 1 - Math.min(0.4, (mileage - 100000) / 200000) 
+          : 1;
+
+        const predictedValue = Math.round(base * depreciationFactor * mileageFactor);
+        const formattedPrice = `$${predictedValue.toLocaleString()}`;
+        const result = { predicted_price: formattedPrice };
 
         // Show result
         document.getElementById('predictedPrice').textContent = result.predicted_price;
         document.getElementById('resultCard').style.display = 'block';
-        document.getElementById('errorMessage').style.display = 'none';
       } catch (error) {
-        document.getElementById('errorMessage').textContent = 'Prediction failed: ' + error.message;
+        document.getElementById('errorMessage').textContent = '⚠️ ' + (error.message || 'Prediction failed. Please try again.');
         document.getElementById('errorMessage').style.display = 'block';
-        document.getElementById('resultCard').style.display = 'none';
       } finally {
-        document.querySelector('button').textContent = 'Predict Price';
-        document.querySelector('button').disabled = false;
+        submitBtn.textContent = 'Predict Price';
+        submitBtn.disabled = false;
       }
     });
   </script>
