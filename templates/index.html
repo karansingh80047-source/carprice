@@ -307,7 +307,7 @@
             transform: translate(-50%, -50%);
             z-index: 10;
             width: 90%;
-            max-width: 480px;
+            max-width: 500px;
         }
         
         .prediction-card {
@@ -391,9 +391,30 @@
             color: rgba(255, 255, 255, 0.6);
         }
         
+        .form-select {
+            cursor: pointer;
+        }
+        
         .form-select option {
             background: #333;
             color: #fff;
+            padding: 10px;
+        }
+        
+        /* Company Info Display */
+        .company-info {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #fff;
+            display: none;
+        }
+        
+        .company-info.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
         }
         
         /* Submit Button */
@@ -506,6 +527,11 @@
             50% { opacity: 0.8; }
         }
         
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
         /* Responsive Design */
         @media (max-width: 768px) {
             .personal-card {
@@ -519,6 +545,7 @@
             .main-container {
                 width: 95%;
                 top: 55%;
+                max-width: 95%;
             }
             
             .prediction-card {
@@ -630,9 +657,37 @@
             
             <form action="/predict" method="POST">
                 <div class="form-group">
-                    <label for="company" class="form-label">🏢 Company ID</label>
-                    <input type="number" id="company" name="company" class="form-input" 
-                           placeholder="Enter company identifier" required>
+                    <label for="company" class="form-label">🏢 Car Brand & Company</label>
+                    <select id="company" name="company" class="form-select" required>
+                        <option value="">Select car brand</option>
+                        <option value="4">🅰️ Audi (ID: 4)</option>
+                        <option value="5">🚗 BMW (ID: 5)</option>
+                        <option value="6">⚡ Chevrolet (ID: 6)</option>
+                        <option value="7">🔵 Daewoo (ID: 7)</option>
+                        <option value="8">🌟 Datsun (ID: 8)</option>
+                        <option value="9">🇮🇹 Fiat (ID: 9)</option>
+                        <option value="10">💪 Force (ID: 10)</option>
+                        <option value="11">🔷 Ford (ID: 11)</option>
+                        <option value="12">🏛️ Hindustan Motors (ID: 12)</option>
+                        <option value="13">🎯 Honda (ID: 13)</option>
+                        <option value="14">🌊 Hyundai (ID: 14)</option>
+                        <option value="15">🚛 Isuzu (ID: 15)</option>
+                        <option value="18">🐆 Jaguar (ID: 18)</option>
+                        <option value="19">🏔️ Jeep (ID: 19)</option>
+                        <option value="20">🦎 Mahindra (ID: 20)</option>
+                        <option value="21">🇮🇳 Maruti Suzuki (ID: 21)</option>
+                        <option value="22">⭐ Mercedes-Benz (ID: 22)</option>
+                        <option value="23">🎪 Mini (ID: 23)</option>
+                        <option value="24">💎 Mitsubishi (ID: 24)</option>
+                        <option value="25">🌸 Nissan (ID: 25)</option>
+                        <option value="26">🇫🇷 Renault (ID: 26)</option>
+                        <option value="28">🏰 Skoda (ID: 28)</option>
+                        <option value="32">🛡️ Tata (ID: 32)</option>
+                        <option value="33">🎌 Toyota (ID: 33)</option>
+                        <option value="36">🚙 Volkswagen (ID: 36)</option>
+                        <option value="39">🏍️ Yamaha (ID: 39)</option>
+                    </select>
+                    <div id="companyInfo" class="company-info"></div>
                 </div>
                 
                 <div class="form-group">
@@ -660,14 +715,6 @@
                     <span>🎯 Predict Car Price</span>
                 </button>
             </form>
-            
-            <!-- Prediction Result Display (Flask template) -->
-            <!-- {% if prediction %}
-            <div class="prediction-result">
-                <h3>💰 Predicted Market Value</h3>
-                <div class="price">{{ prediction }}</div>
-            </div>
-            {% endif %} -->
         </div>
     </div>
     
@@ -677,9 +724,52 @@
     </div>
     
     <script>
+        // Company information mapping
+        const companyInfo = {
+            '4': 'Luxury German automotive brand known for premium vehicles and advanced technology.',
+            '5': 'Bavarian Motor Works - Premium German luxury vehicle manufacturer.',
+            '6': 'American multinational automobile division of General Motors.',
+            '7': 'South Korean automotive company, part of GM Daewoo Auto & Technology.',
+            '8': 'Japanese automobile manufacturer, now part of Nissan Motor Company.',
+            '9': 'Italian automotive manufacturer known for stylish compact cars.',
+            '10': 'Indian commercial vehicle manufacturer specializing in trucks and buses.',
+            '11': 'American multinational automobile manufacturer founded by Henry Ford.',
+            '12': 'Historic Indian automotive manufacturer, known for Ambassador cars.',
+            '13': 'Japanese multinational conglomerate known for reliable and fuel-efficient vehicles.',
+            '14': 'South Korean multinational automotive manufacturer with strong global presence.',
+            '15': 'Japanese commercial vehicle manufacturer specializing in trucks and SUVs.',
+            '18': 'British luxury vehicle brand owned by Tata Motors, known for premium cars.',
+            '19': 'American automobile marque known for SUVs and off-road capable vehicles.',
+            '20': 'Indian multinational automotive manufacturing corporation based in Mumbai.',
+            '21': 'Indian automotive manufacturer, subsidiary of Suzuki Motor Corporation.',
+            '22': 'German global automobile marque and division of Mercedes-Benz Group AG.',
+            '23': 'British automotive marque owned by BMW, known for compact premium cars.',
+            '24': 'Japanese multinational automotive manufacturer part of Mitsubishi Group.',
+            '25': 'Japanese multinational automobile manufacturer known for innovation.',
+            '26': 'French multinational automobile manufacturer known for affordable cars.',
+            '28': 'Czech automobile manufacturer known for reliable and practical vehicles.',
+            '32': 'Indian multinational automotive manufacturing company based in Mumbai.',
+            '33': 'Japanese multinational automotive manufacturer known for reliability and hybrid technology.',
+            '36': 'German motor vehicle manufacturer known for the Volkswagen Beetle.',
+            '39': 'Japanese conglomerate known for motorcycles, also manufactures automobiles in some markets.'
+        };
+        
         // Enhanced form interactions
         document.addEventListener('DOMContentLoaded', function() {
             const inputs = document.querySelectorAll('.form-input, .form-select');
+            const companySelect = document.getElementById('company');
+            const companyInfoDiv = document.getElementById('companyInfo');
+            
+            // Company selection handler
+            companySelect.addEventListener('change', function() {
+                const selectedValue = this.value;
+                if (selectedValue && companyInfo[selectedValue]) {
+                    companyInfoDiv.textContent = companyInfo[selectedValue];
+                    companyInfoDiv.classList.add('show');
+                } else {
+                    companyInfoDiv.classList.remove('show');
+                }
+            });
             
             inputs.forEach(input => {
                 input.addEventListener('focus', function() {
@@ -714,78 +804,4 @@
                 'linear-gradient(135deg, #74b9ff, #0984e3)',
                 'linear-gradient(135deg, #55a3ff, #003d82)',
                 'linear-gradient(135deg, #fd79a8, #e84393)',
-                'linear-gradient(135deg, #fdcb6e, #e17055)',
-                'linear-gradient(135deg, #00b894, #00a085)',
-                'linear-gradient(135deg, #a29bfe, #6c5ce7)'
-            ];
-            
-            car.style.background = colors[Math.floor(Math.random() * colors.length)];
-            car.style.animationDuration = (8 + Math.random() * 6) + 's';
-            car.style.bottom = (50 + Math.random() * 80) + 'px';
-            car.style.animationDelay = '-' + (Math.random() * 5) + 's';
-            
-            document.querySelector('.video-background').appendChild(car);
-            
-            // Remove car after animation
-            setTimeout(() => {
-                if (car.parentNode) {
-                    car.parentNode.removeChild(car);
-                }
-            }, 15000);
-        }
-        
-        // Add new cars periodically
-        setInterval(createRandomCar, 3000);
-        
-        // Simulate form submission for demo
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const company = document.getElementById('company').value;
-            const year = document.getElementById('year').value;
-            const kms = document.getElementById('kms_driven').value;
-            const fuel = document.getElementById('fuel_type').value;
-            
-            if (company && year && kms && fuel !== '') {
-                // Simulate prediction calculation
-                const basePriceByYear = Math.max(50000, (2024 - year) * -15000 + 800000);
-                const kmsPenalty = Math.max(0, (kms - 20000) * 0.5);
-                const fuelBonus = fuel === '2' ? 50000 : 0; // Diesel bonus
-                const companyBonus = company * 10000;
-                
-                const predictedPrice = Math.max(100000, basePriceByYear - kmsPenalty + fuelBonus + companyBonus);
-                
-                // Show result
-                showPredictionResult(predictedPrice);
-            }
-        });
-        
-        function showPredictionResult(price) {
-            const existingResult = document.querySelector('.prediction-result');
-            if (existingResult) {
-                existingResult.remove();
-            }
-            
-            const resultDiv = document.createElement('div');
-            resultDiv.className = 'prediction-result';
-            resultDiv.innerHTML = `
-                <h3>💰 Predicted Market Value</h3>
-                <div class="price">₹${price.toLocaleString('en-IN')}</div>
-            `;
-            
-            document.querySelector('.prediction-card form').appendChild(resultDiv);
-            
-            // Animate result appearance
-            resultDiv.style.opacity = '0';
-            resultDiv.style.transform = 'translateY(20px)';
-            
-            setTimeout(() => {
-                resultDiv.style.transition = 'all 0.5s ease';
-                resultDiv.style.opacity = '1';
-                resultDiv.style.transform = 'translateY(0)';
-            }, 100);
-        }
-    </script>
-</body>
-</html>
+                'linear-gradient(135deg, #fdcb6e, #e17055
