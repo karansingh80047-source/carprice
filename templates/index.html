@@ -49,6 +49,70 @@
       background: linear-gradient(90deg, #ff0000, #ffd700, #ff0000);
     }
 
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      background: linear-gradient(to right, #ffd700, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+    }
+
+    .personal-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .contact-link {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .nav-link {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
     h1 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
@@ -196,12 +260,36 @@
       h1 {
         font-size: 24px;
       }
+      .header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .personal-info {
+        flex-wrap: wrap;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>🔥 RideCheck</h1>
+    <!-- Top Header with Logo, Contact Info, and Links -->
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">🔥</span>
+        RideCheck
+      </div>
+      <div class="personal-info">
+        <span>📞 <a href="tel:+918847365598" class="contact-link">+91 8847365598</a></span>
+        <span>✉️ <a href="mailto:karansingh80047@gmail.com" class="contact-link">karansingh80047@gmail.com</a></span>
+      </div>
+      <div class="nav-links">
+        <a href="about.html" class="nav-link">📄 About</a>
+        <a href="https://colab.research.google.com/drive/15qgaalsULSfC4kTMLZ9BLEn_kCbZhcPz?usp=sharing" 
+           target="_blank" rel="noopener noreferrer" class="nav-link">📘 Colab</a>
+      </div>
+    </div>
+
     <p class="subtitle">Know your car’s worth — like a boss.</p>
 
     <form id="carForm">
@@ -229,7 +317,7 @@
           <option value="acura">Acura</option>
         </select>
       </div>
-      <button type="submit" id="submitBtn">Check My Ride</button>
+      <button type="submit" id="submitBtn">CHECK MY RIDE</button>
     </form>
 
     <div class="prediction-card" id="resultCard">
@@ -240,9 +328,7 @@
     <div class="error" id="errorMessage"></div>
 
     <p class="footer">
-      Built with ❤️ by <strong>Karanveer Singh</strong><br>
-      📞 <a href="tel:+918847365598">+91 8847365598</a> | 
-      ✉️ <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a>
+      Built with ❤️ by Karanveer Singh
     </p>
   </div>
 
@@ -294,7 +380,7 @@
         document.getElementById('errorMessage').textContent = '🚨 ' + (error.message || 'Failed to predict. Double-check your info.');
         document.getElementById('errorMessage').style.display = 'block';
       } finally {
-        submitBtn.textContent = 'Check My Ride';
+        submitBtn.textContent = 'CHECK MY RIDE';
         submitBtn.disabled = false;
       }
     });
