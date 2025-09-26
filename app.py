@@ -11,7 +11,10 @@ model_pipeline = joblib.load('car_price_predictor_model.joblib')
 def index():
     return render_template('index.html')
 
-
+@app.route('/')
+def index():
+    return render_template('data.html') 
+    
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
