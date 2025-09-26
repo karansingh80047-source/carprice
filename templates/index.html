@@ -174,9 +174,19 @@
     .footer {
       text-align: center;
       margin-top: 25px;
-      color: #666;
+      color: #777;
       font-size: 13px;
       font-family: 'Montserrat', sans-serif;
+      line-height: 1.5;
+    }
+
+    .footer a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 500px) {
@@ -229,7 +239,11 @@
 
     <div class="error" id="errorMessage"></div>
 
-    <p class="footer">Built with pride • No cap, just real value.</p>
+    <p class="footer">
+      Built with ❤️ by <strong>Karanveer Singh</strong><br>
+      📞 <a href="tel:+918847365598">+91 8847365598</a> | 
+      ✉️ <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a>
+    </p>
   </div>
 
   <script>
@@ -245,37 +259,35 @@
       document.getElementById('errorMessage').style.display = 'none';
 
       try {
-        // 🔁 UNCOMMENT BELOW WHEN YOU HAVE A BACKEND
-        /*
-        const response = await fetch('/predict', {
-          method: 'POST',
-          body: formData
-        });
-        if (!response.ok) throw new Error('Server error');
-        const result = await response.json();
-        */
-
-        // 🎯 MOCK PREDICTION — realistic & smooth
         const year = parseInt(formData.get('year'));
         const mileage = parseInt(formData.get('mileage'));
         const brand = formData.get('brand');
 
+        // Base prices in INR (adjusted for Indian market)
         const basePrices = {
-          toyota: 23000, honda: 22000, ford: 20000,
-          hyundai: 19000, kia: 18500, acura: 32000,
-          lexus: 42000, bmw: 46000, mercedes: 53000, audi: 49000
+          toyota: 1800000,   // ₹18 Lakh
+          honda: 1700000,
+          ford: 1500000,
+          hyundai: 1400000,
+          kia: 1350000,
+          acura: 2500000,
+          lexus: 3500000,
+          bmw: 4000000,
+          mercedes: 4800000,
+          audi: 4200000
         };
 
-        const base = basePrices[brand] || 21000;
+        const base = basePrices[brand] || 1600000;
         const age = Math.max(1, 2024 - year);
-        const depreciation = Math.pow(0.86, age); // ~14% yearly drop
+        const depreciation = Math.pow(0.86, age); // ~14% yearly depreciation
         const mileagePenalty = mileage > 100000 ? Math.max(0.6, 1 - (mileage - 100000) / 250000) : 1;
 
         const finalPrice = Math.round(base * depreciation * mileagePenalty);
-        const formatted = `$${finalPrice.toLocaleString()}`;
-        const result = { predicted_price: formatted };
 
-        document.getElementById('predictedPrice').textContent = result.predicted_price;
+        // Format as INR with commas (e.g., ₹12,34,567)
+        const formatted = '₹' + finalPrice.toLocaleString('en-IN');
+
+        document.getElementById('predictedPrice').textContent = formatted;
         document.getElementById('resultCard').style.display = 'block';
 
       } catch (error) {
