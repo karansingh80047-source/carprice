@@ -23,7 +23,10 @@ def predict():
         input_df = pd.DataFrame([[name, company, year, kms_driven, fuel_type]],
                                 columns=['name', 'company', 'year', 'kms_driven', 'fuel_type'])
 
-        prediction = model.predict(input_df)[0]
+        test = pd.DataFrame([['Maruti Suzuki Swift','Maruti', 2019, 100, 'Petrol']],
+                          columns=['name','company','year','kms_driven','fuel_type']))
+        
+        prediction = model.predict(test)[0]
         prediction = round(prediction, 2)
 
         return render_template('index.html', prediction_text=f"Estimated Price: ₹{prediction:,}")
