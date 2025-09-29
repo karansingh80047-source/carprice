@@ -629,45 +629,82 @@
             <p class="card-subtitle">Intelligent price prediction using advanced machine learning</p>
             
             <form action="/predict" method="POST">
-                <div class="form-group">
-                    <label for="company" class="form-label">🏢 Company ID</label>
-                    <input type="number" id="company" name="company" class="form-input" 
-                           placeholder="Enter company identifier" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="year" class="form-label">📅 Year of Manufacture</label>
-                    <input type="number" id="year" name="year" class="form-input" 
-                           placeholder="e.g., 2018" min="1990" max="2024" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="kms_driven" class="form-label">🛣️ Kilometers Driven</label>
-                    <input type="number" id="kms_driven" name="kms_driven" class="form-input" 
-                           placeholder="e.g., 45000" min="0" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="fuel_type" class="form-label">⛽ Fuel Type</label>
-                    <select id="fuel_type" name="fuel_type" class="form-select" required>
-                        <option value="">Select fuel type</option>
-                        <option value="0">🟢 Petrol</option>
-                        <option value="2">🔵 Diesel</option>
-                    </select>
-                </div>
-                
-                <button type="submit" class="submit-btn">
-                    <span>🎯 Predict Car Price</span>
-                </button>
-            </form>
+    <!-- Car Name Dropdown -->
+    <div class="form-group">
+        <label for="name" class="form-label">🚘 Car Name</label>
+        <select id="name" name="name" class="form-select" required>
+            <option value="">Select Car Name</option>
+            <option value="Maruti Suzuki Swift">Maruti Suzuki Swift</option>
+            <option value="Hyundai i20 Sportz">Hyundai i20 Sportz</option>
+            <option value="Honda City">Honda City</option>
+            <option value="Toyota Innova">Toyota Innova</option>
+            <option value="Mahindra XUV500">Mahindra XUV500</option>
+            <!-- Add more as needed -->
+        </select>
+    </div>
+
+    <!-- Company Dropdown -->
+    <div class="form-group">
+        <label for="company" class="form-label">🏢 Company</label>
+        <select id="company" name="company" class="form-select" required>
+            <option value="">Select Company</option>
+            <option value="Maruti">Maruti</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Honda">Honda</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Mahindra">Mahindra</option>
+            <option value="Ford">Ford</option>
+            <option value="BMW">BMW</option>
+            <!-- Add more as needed -->
+        </select>
+    </div>
+
+    <!-- Year Dropdown -->
+    <div class="form-group">
+        <label for="year" class="form-label">📅 Year of Manufacture</label>
+        <select id="year" name="year" class="form-select" required>
+            <option value="">Select Year</option>
+            <!-- Generate years from 1990 to 2024 -->
+            {% for y in range(1990, 2025) %}
+            <option value="{{ y }}">{{ y }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Kilometers Driven Input -->
+    <div class="form-group">
+        <label for="kms_driven" class="form-label">🛣️ Kilometers Driven</label>
+        <input type="number" id="kms_driven" name="kms_driven" class="form-input"
+               placeholder="e.g., 45000" min="0" required>
+    </div>
+
+    <!-- Fuel Type Dropdown -->
+    <div class="form-group">
+        <label for="fuel_type" class="form-label">⛽ Fuel Type</label>
+        <select id="fuel_type" name="fuel_type" class="form-select" required>
+            <option value="">Select fuel type</option>
+            <option value="Petrol">🟢 Petrol</option>
+            <option value="Diesel">🔵 Diesel</option>
+            <option value="CNG">🟡 CNG</option>
+            <option value="LPG">🟠 LPG</option>
+            <option value="Electric">⚡ Electric</option>
+        </select>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="submit-btn">
+        <span>🎯 Predict Car Price</span>
+    </button>
+</form>
+
             
-            <!-- Prediction Result Display (Flask template) -->
-            <!-- {% if prediction %}
+           
+            {% if prediction_text %}
             <div class="prediction-result">
                 <h3>💰 Predicted Market Value</h3>
-                <div class="price">{{ prediction }}</div>
+                <div class="price">{{ prediction_text }}</div>
             </div>
-            {% endif %} -->
+            {% endif %}
         </div>
     </div>
     
