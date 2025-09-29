@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor - AI ML Solution</title>
+    
+</head>
+<body>
+   
+            <form action="/predict" method="POST">
+    <!-- Car Name Dropdown -->
+<div class="form-group">
+  <label for="name" class="form-label">🚘 Car Name</label>
+  <select id="name" name="name" class="form-select" required>
+    <option value="">Select car model</option>
+    <option value="Audi A4 1.8">Audi A4 1.8</option>
+    <option value="BMW X1">BMW X1</option>
+    <option value="Chevrolet Beat">Chevrolet Beat</option>
+    <option value="Ford EcoSport">Ford EcoSport</option>
+    <option value="Honda City">Honda City</option>
+    <option value="Hyundai i20">Hyundai i20</option>
+    <option value="Maruti Suzuki Swift">Maruti Suzuki Swift</option>
+    <option value="Tata Tiago Revotron">Tata Tiago Revotron</option>
+    <option value="Toyota Innova 2.5">Toyota Innova 2.5</option>
+    <option value="Volkswagen Polo">Volkswagen Polo</option>
+    <!-- Add full list from your model’s categories_ -->
+  </select>
+</div>
+
+
+    <!-- Company Dropdown -->
+<div class="form-group">
+  <label for="company" class="form-label">🏢 Car Company</label>
+  <select id="company" name="company" class="form-select" required>
+    <option value="">Select a company</option>
+    <option value="Audi">Audi</option>
+    <option value="BMW">BMW</option>
+    <option value="Chevrolet">Chevrolet</option>
+    <option value="Datsun">Datsun</option>
+    <option value="Fiat">Fiat</option>
+    <option value="Force">Force</option>
+    <option value="Ford">Ford</option>
+    <option value="Hindustan">Hindustan</option>
+    <option value="Honda">Honda</option>
+    <option value="Hyundai">Hyundai</option>
+    <option value="Jaguar">Jaguar</option>
+    <option value="Jeep">Jeep</option>
+    <option value="Land">Land</option>
+    <option value="Mahindra">Mahindra</option>
+    <option value="Maruti">Maruti</option>
+    <option value="Mercedes">Mercedes</option>
+    <option value="Mini">Mini</option>
+    <option value="Mitsubishi">Mitsubishi</option>
+    <option value="Nissan">Nissan</option>
+    <option value="Renault">Renault</option>
+    <option value="Skoda">Skoda</option>
+    <option value="Tata">Tata</option>
+    <option value="Toyota">Toyota</option>
+    <option value="Volkswagen">Volkswagen</option>
+    <option value="Volvo">Volvo</option>
+  </select>
+</div>
+
+
+    <!-- Year Dropdown -->
+<div class="form-group">
+  <label for="year" class="form-label">📅 Year</label>
+  <select id="year" name="year" class="form-select" required>
+    <option value="">Select year</option>
+    {% for y in range(2000, 2024) %}
+      <option value="{{ y }}">{{ y }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+
+    <!-- Kilometers Driven Input -->
+    <div class="form-group">
+        <label for="kms_driven" class="form-label">🛣️ Kilometers Driven</label>
+        <input type="number" id="kms_driven" name="kms_driven" class="form-input"
+               placeholder="e.g., 45000" min="0" required>
+    </div>
+
+    <!-- Fuel Type Dropdown -->
+<div class="form-group">
+  <label for="fuel_type" class="form-label">⛽ Fuel Type</label>
+  <select id="fuel_type" name="fuel_type" class="form-select" required>
+    <option value="">Select fuel type</option>
+    <option value="Petrol">Petrol</option>
+    <option value="Diesel">Diesel</option>
+    <option value="LPG">LPG</option>
+  </select>
+</div>
+
+
+    <!-- Submit Button -->
+    <button type="submit" class="submit-btn">
+        <span>🎯 Predict Car Price</span>
+    </button>
+</form>
+
+            
+           
+            {% if prediction_text %}
+            <div class="prediction-result">
+                <h3>💰 Predicted Market Value</h3>
+                <div class="price">{{ prediction_text }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>🚗 AI Car Price Predictor © 2024 | Crafted with ❤️ by Karanveer Singh</p>
+    </div>
+    
+</body>
+</html>
