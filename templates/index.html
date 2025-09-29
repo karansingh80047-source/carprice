@@ -630,46 +630,70 @@
             
             <form action="/predict" method="POST">
     <!-- Car Name Dropdown -->
-    <div class="form-group">
-        <label for="name" class="form-label">🚘 Car Name</label>
-        <select id="name" name="name" class="form-select" required>
-            <option value="">Select Car Name</option>
-            <option value="Maruti Suzuki Swift">Maruti Suzuki Swift</option>
-            <option value="Hyundai i20 Sportz">Hyundai i20 Sportz</option>
-            <option value="Honda City">Honda City</option>
-            <option value="Toyota Innova">Toyota Innova</option>
-            <option value="Mahindra XUV500">Mahindra XUV500</option>
-            <!-- Add more as needed -->
-        </select>
-    </div>
+<div class="form-group">
+  <label for="name" class="form-label">🚘 Car Name</label>
+  <select id="name" name="name" class="form-select" required>
+    <option value="">Select car model</option>
+    <option value="Audi A4 1.8">Audi A4 1.8</option>
+    <option value="BMW X1">BMW X1</option>
+    <option value="Chevrolet Beat">Chevrolet Beat</option>
+    <option value="Ford EcoSport">Ford EcoSport</option>
+    <option value="Honda City">Honda City</option>
+    <option value="Hyundai i20">Hyundai i20</option>
+    <option value="Maruti Suzuki Swift">Maruti Suzuki Swift</option>
+    <option value="Tata Tiago Revotron">Tata Tiago Revotron</option>
+    <option value="Toyota Innova 2.5">Toyota Innova 2.5</option>
+    <option value="Volkswagen Polo">Volkswagen Polo</option>
+    <!-- Add full list from your model’s categories_ -->
+  </select>
+</div>
+
 
     <!-- Company Dropdown -->
-    <div class="form-group">
-        <label for="company" class="form-label">🏢 Company</label>
-        <select id="company" name="company" class="form-select" required>
-            <option value="">Select Company</option>
-            <option value="Maruti">Maruti</option>
-            <option value="Hyundai">Hyundai</option>
-            <option value="Honda">Honda</option>
-            <option value="Toyota">Toyota</option>
-            <option value="Mahindra">Mahindra</option>
-            <option value="Ford">Ford</option>
-            <option value="BMW">BMW</option>
-            <!-- Add more as needed -->
-        </select>
-    </div>
+<div class="form-group">
+  <label for="company" class="form-label">🏢 Car Company</label>
+  <select id="company" name="company" class="form-select" required>
+    <option value="">Select a company</option>
+    <option value="Audi">Audi</option>
+    <option value="BMW">BMW</option>
+    <option value="Chevrolet">Chevrolet</option>
+    <option value="Datsun">Datsun</option>
+    <option value="Fiat">Fiat</option>
+    <option value="Force">Force</option>
+    <option value="Ford">Ford</option>
+    <option value="Hindustan">Hindustan</option>
+    <option value="Honda">Honda</option>
+    <option value="Hyundai">Hyundai</option>
+    <option value="Jaguar">Jaguar</option>
+    <option value="Jeep">Jeep</option>
+    <option value="Land">Land</option>
+    <option value="Mahindra">Mahindra</option>
+    <option value="Maruti">Maruti</option>
+    <option value="Mercedes">Mercedes</option>
+    <option value="Mini">Mini</option>
+    <option value="Mitsubishi">Mitsubishi</option>
+    <option value="Nissan">Nissan</option>
+    <option value="Renault">Renault</option>
+    <option value="Skoda">Skoda</option>
+    <option value="Tata">Tata</option>
+    <option value="Toyota">Toyota</option>
+    <option value="Volkswagen">Volkswagen</option>
+    <option value="Volvo">Volvo</option>
+  </select>
+</div>
+
 
     <!-- Year Dropdown -->
-    <div class="form-group">
-        <label for="year" class="form-label">📅 Year of Manufacture</label>
-        <select id="year" name="year" class="form-select" required>
-            <option value="">Select Year</option>
-            <!-- Generate years from 1990 to 2024 -->
-            {% for y in range(1990, 2025) %}
-            <option value="{{ y }}">{{ y }}</option>
-            {% endfor %}
-        </select>
-    </div>
+<div class="form-group">
+  <label for="year" class="form-label">📅 Year</label>
+  <select id="year" name="year" class="form-select" required>
+    <option value="">Select year</option>
+    {% for y in range(2000, 2024) %}
+      <option value="{{ y }}">{{ y }}</option>
+    {% endfor %}
+  </select>
+</div>
+
 
     <!-- Kilometers Driven Input -->
     <div class="form-group">
@@ -679,17 +703,16 @@
     </div>
 
     <!-- Fuel Type Dropdown -->
-    <div class="form-group">
-        <label for="fuel_type" class="form-label">⛽ Fuel Type</label>
-        <select id="fuel_type" name="fuel_type" class="form-select" required>
-            <option value="">Select fuel type</option>
-            <option value="Petrol">🟢 Petrol</option>
-            <option value="Diesel">🔵 Diesel</option>
-            <option value="CNG">🟡 CNG</option>
-            <option value="LPG">🟠 LPG</option>
-            <option value="Electric">⚡ Electric</option>
-        </select>
-    </div>
+<div class="form-group">
+  <label for="fuel_type" class="form-label">⛽ Fuel Type</label>
+  <select id="fuel_type" name="fuel_type" class="form-select" required>
+    <option value="">Select fuel type</option>
+    <option value="Petrol">Petrol</option>
+    <option value="Diesel">Diesel</option>
+    <option value="LPG">LPG</option>
+  </select>
+</div>
+
 
     <!-- Submit Button -->
     <button type="submit" class="submit-btn">
