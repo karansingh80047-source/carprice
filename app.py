@@ -31,18 +31,38 @@ def home():
 
 #         return render_template('index.html', prediction_text=f"Estimated Price: ₹{prediction:,}")
 
+# @app.route('/predict', methods=['POST'])
+# def predict():
+#     if request.method == 'POST':
+#         # Hardcoded test data
+#         test = pd.DataFrame([['Maruti Suzuki Swift', 'Maruti', 2019, 100, 'Petrol']],
+#                             columns=['name', 'company', 'year', 'kms_driven', 'fuel_type'])
+
+#         # Make prediction
+#         prediction = model.predict(test)[0]
+#         prediction = round(prediction, 2)
+
+#         return render_template('index.html', prediction_text=f"Estimated Price: ₹{prediction:,}")
+
 @app.route('/predict', methods=['POST'])
 def predict():
     if request.method == 'POST':
-        # Hardcoded test data
-        test = pd.DataFrame([['Maruti Suzuki Swift', 'Maruti', 2019, 100, 'Petrol']],
-                            columns=['name', 'company', 'year', 'kms_driven', 'fuel_type'])
+        test = pd.DataFrame([['Maruti Suzuki Swift','Maruti', 2019, 100, 'Petrol']],
+                            columns=['name','company','year','kms_driven','fuel_type'])
 
-        # Make prediction
-        prediction = model.predict(test)[0]
-        prediction = round(prediction, 2)
+        print("Incoming data:\n", test)
 
-        return render_template('index.html', prediction_text=f"Estimated Price: ₹{prediction:,}")
+        try:
+            print("Model structure:", model)
+            prediction = model.predict(test)[0]
+            prediction = round(prediction, 2)
+            print("Prediction:", prediction)
+        except Exception as e:
+            print("Prediction Error:", e)
+            prediction = "Error"
+
+        return render_template('index.html', prediction_text=f"Estimated Price: ₹{prediction}")
+
 
 
 if __name__ == "__main__":
