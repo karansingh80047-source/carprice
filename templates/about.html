@@ -3,100 +3,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Car Price Prediction</title>
-    <!-- Fixed: Removed extra spaces in the URL -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Project Details - Car Price Predictor</title>
     <style>
-        body {
-            background: linear-gradient(135deg, #ff7e5f, #feb47b);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #fff;
-            min-height: 100vh;
-            position: relative;
-            padding: 0;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .content-box {
-            max-width: 700px;
-            margin: 100px auto 50px;
-            background: rgba(0, 0, 0, 0.75);
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
             padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
         }
 
         h1 {
-            color: #fff;
-            margin-bottom: 25px;
-            font-weight: 600;
-        }
-
-        p {
-            line-height: 1.7;
-            margin-bottom: 25px;
-            font-size: 1.1rem;
-        }
-
-        .colab-link {
-            display: inline-block;
-            background: #ff7e5f;
-            color: white !important;
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s, transform 0.2s;
-            margin: 15px 0;
-        }
-
-        .colab-link:hover {
-            background: #feb47b;
-            transform: translateY(-2px);
-        }
-
-        .footer {
-            position: absolute;
-            bottom: 15px;
-            width: 100%;
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 15px;
             text-align: center;
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.05em;
+            margin-bottom: 15px;
+        }
+
+        .section ul {
+            margin-left: 25px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .section ul li {
+            margin-bottom: 10px;
+        }
+
+        .colab-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .colab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .colab-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .colab-section h2 {
+            color: white;
+            border: none;
+            margin-bottom: 15px;
+        }
+
+        .colab-section p {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .developer-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .developer-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .developer-info p {
+            margin-bottom: 8px;
         }
 
         @media (max-width: 768px) {
-            .content-box {
-                margin: 80px 20px 40px;
-                padding: 30px 20px;
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .section h2 {
+                font-size: 1.5em;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Main Content -->
-    <div class="content-box">
-        <h1>Car Price Prediction using ML</h1>
-        <p>
-            This project predicts the resale value of used cars using a machine learning regression model.
-            Trained on real-world data including brand, year, mileage, and fuel type — it delivers fast, accurate estimates.
-        </p>
-        <p>
-            <a href="https://colab.research.google.com/drive/15qgaalsULSfC4kTMLZ9BLEn_kCbZhcPz?usp=sharing" 
-               class="colab-link" 
-               target="_blank" 
-               rel="noopener noreferrer">
-               📘 View Project Notebook on Google Colab
-            </a>
-        </p>
-        <a href="/" class="btn btn-secondary text-white" style="background: #555; border: none; padding: 8px 25px; border-radius: 20px;">
-            ← Back to Home
-        </a>
-    </div>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Predictor</a>
+        
+        <h1>🚗 Car Price Predictor</h1>
+        <p class="subtitle">AI-Powered Machine Learning Project</p>
 
-    <!-- Footer -->
-    <div class="footer">
-        © 2023 Car Price Predictor | Built by Karanveer Singh
+        <div class="section">
+            <h2>📊 Project Overview</h2>
+            <p>
+                This Car Price Predictor is an advanced machine learning application that estimates the market value 
+                of used cars based on various features such as car name, company, year of manufacture, kilometers driven, 
+                and fuel type. The model is trained on real-world data to provide accurate price predictions.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Key Features</h2>
+            <ul>
+                <li><strong>Machine Learning Model:</strong> Trained using regression algorithms for accurate predictions</li>
+                <li><strong>User-Friendly Interface:</strong> Modern, responsive web design with interactive elements</li>
+                <li><strong>Real-Time Predictions:</strong> Instant price estimation based on input parameters</li>
+                <li><strong>Comprehensive Dataset:</strong> Trained on extensive car pricing data</li>
+                <li><strong>Multiple Car Brands:</strong> Supports 25+ car manufacturers</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-item">Python</div>
+                <div class="tech-item">Flask</div>
+                <div class="tech-item">Scikit-learn</div>
+                <div class="tech-item">Pandas</div>
+                <div class="tech-item">HTML/CSS</div>
+                <div class="tech-item">Machine Learning</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📈 How It Works</h2>
+            <p>
+                The prediction model uses supervised machine learning techniques to analyze historical car pricing data. 
+                When you input car details, the model processes these features through trained algorithms to estimate 
+                the most accurate market price. The system considers depreciation, brand value, usage patterns, and 
+                fuel type to generate reliable predictions.
+            </p>
+        </div>
+
+        <div class="colab-section">
+            <h2>💻 Google Colab Notebook</h2>
+            <p>
+                View the complete project code, data analysis, model training, and evaluation in Google Colab. 
+                Explore the machine learning pipeline, visualizations, and implementation details.
+            </p>
+            <a href="YOUR_GOOGLE_COLAB_LINK_HERE" target="_blank" class="colab-btn">
+                🔗 Open in Google Colab
+            </a>
+        </div>
+
+        <div class="developer-info">
+            <h3>👨‍💻 Developer Information</h3>
+            <p><strong>Name:</strong> Karanveer Singh</p>
+            <p><strong>Email:</strong> karansingh80047@gmail.com</p>
+            <p><strong>Contact:</strong> +91 8847365598</p>
+            <p><strong>Project Type:</strong> Machine Learning | Web Application</p>
+        </div>
     </div>
 </body>
 </html>
